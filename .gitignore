@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch
+*.pt
+*.pth
+*.pth.tar
+
+# NumPy and Data
+*.npy
+*.npz
+*.pkl
+*.csv
+*.json
+
+# Virtual Environments
+venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+
+# Datasets / Heavy images
+data/
+images/
+noise/

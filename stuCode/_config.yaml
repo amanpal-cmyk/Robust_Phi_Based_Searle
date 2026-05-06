@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────
+# Config
+# ─────────────────────────────────────────────────────────────
+DEVICE          : "cuda:1"
+IMAGE_FOLDER    : "Inputs/images"
+FEATURE_FOLDER  : "Inputs/Hooks"
+OUTPUT_DIR      : "output"
+
+SEARLE_DIR      : "../SEARLE-main"      # path passed to torch.hub.load
+
+BATCH_SIZE      : 1
+EPOCHS          : 300
+VAL_SPLIT       : 0.05
+SEED            : 42
+
+# ── Noise ─────────────────────────────────────
+SIGMA_MIN       : 0.0
+SIGMA_MAX       : 0.4
+CLEAN_PROB      : 0.15   # fraction of images that get sigma=0 (clean anchor)
+
+# ── Loss weights ──────────────────────────────
+LAMBDA_L1       : 0.3    # layer-1 cosine distillation
+LAMBDA_L2       : 0.3    # layer-2 cosine distillation
+LAMBDA_OUT      : 1.0    # output cosine distillation
+
+# ── Phi architecture (must match SEARLE) ──────
+INPUT_DIM       : 512
+HIDDEN_DIM      : 2048
+OUTPUT_DIM      : 512
+PHI_DROPOUT     : 0.5
+
+WEGHT_TRANSFER  : ["layers.0 -> layers.0", "layers.1 -> layers.2"]
+DIST_APPLY_AT_LAYER_OUT : [1,4]
+
+# ── Optimiser ─────────────────────────────────
+LR              : 1e-5   # lower than from-scratch (1e-4) to preserve pretrained weights
+WEIGHT_DECAY    : 0.01
+GRAD_CLIP       : 1.0
+
+NUM_WORKERS     : 0      # must be 0 on Windows
+SAVE_EVERY      : 2

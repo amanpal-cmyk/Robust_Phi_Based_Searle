@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEARLE - Zero-Shot Composed Image Retrieval</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container" id="app-container">
+        <header>
+            <h1>ROBUST-SEARLE</h1>
+            <p>Zero-Shot Composed Image Retrieval</p>
+        </header>
+
+        <!-- Page 1: Input -->
+        <main class="page active" id="input-page">
+            <div class="glass-card">
+                <div class="input-group">
+                    <label for="model-select">Select Model</label>
+                    <select id="model-select" class="custom-select">
+                        <option value="Original Phi">Original Phi</option>
+                        <option value="Robust Phi">Robust Phi</option>
+                    </select>
+                </div>
+                
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                    <div class="upload-placeholder" id="upload-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Drag & Drop an image or <span class="highlight">Browse</span></p>
+                    </div>
+                    <img id="image-preview" src="" alt="Preview" class="hidden">
+                </div>
+                
+                <div class="input-group">
+                    <label for="query-input">Query Text</label>
+                    <input type="text" id="query-input" placeholder="e.g. change color to red, add a dog $">
+                </div>
+                
+                <button class="primary-btn" id="search-btn" disabled>
+                    <span class="btn-text">Retrieve Images</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Page 2: Results -->
+        <main class="page" id="results-page">
+            <div class="results-header">
+                <button class="secondary-btn" id="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Back
+                </button>
+                <h2>Retrieved Images</h2>
+            </div>
+            
+            <div class="results-grid" id="results-grid">
+                <!-- Results will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
