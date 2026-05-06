@@ -29,8 +29,8 @@ This codebase requires the SEARLE model codebase and the CIRCO dataset.
 
 1. **Clone this repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Robust-Searle-Demo.git
-   cd Robust-Searle-Demo
+   git clone https://github.com/amanpal-cmyk/Robust_Phi_Based_Searle.git
+   cd Robust_Phi_Based_Searle
    ```
 
 2. **Set up the Environment**
